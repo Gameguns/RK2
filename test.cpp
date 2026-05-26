@@ -1,4 +1,6 @@
 #include "Originator.hpp"
+#include "State.hpp"
+#include "Memento.hpp"
 #include <iostream>
 #include <cassert>
 
@@ -10,19 +12,19 @@ int main() {
     originator.setState(original);
     
     // Сохраняем состояние через Memento
-    Memento* saved = originator.createMemento();
+    Memento* memento = originator.createMemento();
     
     // Меняем состояние
     State newState("Second state");
     originator.setState(newState);
     
     // Восстанавливаем
-    originator.restoreFromMemento(saved);
+    originator.restoreFromMemento(memento);
     
     // Проверяем
-    assert(originator.getState().getState() == original.getState());
-    std::cout << "Test passed: State restored successfully!" << std::endl;
-    
-    delete saved;
+     bool ok = (originator.getState().getState() == original.getState());
+    assert(ok);
+    std::cout << "Test passed: state restored correctly.\n";
+    delete memento;
     return 0;
 }
