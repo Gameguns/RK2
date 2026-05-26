@@ -1,0 +1,50 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release -j $(nproc)
+      - name: Test
+        run: |
+          cd build
+          ctest --output-on-failure
+      - name: Package
+        run: |
+          cd build
+          cpack -G DEB
+      - name: Upload DEB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: memento-deb-package
+          path: build/*.deb
+
+  create-release:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: memento-deb-package
+          path: artifacts
+      - name: Create Release and Upload Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Release v1.0.${{ github.run_number }}
+          body: "Автоматический релиз сборки #${{ github.run_number }}"
+          files: artifacts/*.deb

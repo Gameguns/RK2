@@ -1,0 +1,19 @@
+Start testing: May 26 07:34 UTC
+----------------------------------------------------------
+1/1 Testing: MementoTest
+1/1 Test: MementoTest
+Command: "/home/roman/GoF-Design-Patterns/Behavioral/Memento/build/memento_test"
+Directory: /home/roman/GoF-Design-Patterns/Behavioral/Memento/build
+"MementoTest" start time: May 26 07:34 UTC
+Output:
+----------------------------------------------------------
+Test passed: State restored successfully!
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"MementoTest" end time: May 26 07:34 UTC
+"MementoTest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: May 26 07:34 UTC

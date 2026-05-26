@@ -1,0 +1,6 @@
+/home/roman/GoF-Design-Patterns/Behavioral/Memento/build/CMakeFiles/memento_test.dir
+/home/roman/GoF-Design-Patterns/Behavioral/Memento/build/CMakeFiles/package.dir
+/home/roman/GoF-Design-Patterns/Behavioral/Memento/build/CMakeFiles/package_source.dir
+/home/roman/GoF-Design-Patterns/Behavioral/Memento/build/CMakeFiles/test.dir
+/home/roman/GoF-Design-Patterns/Behavioral/Memento/build/CMakeFiles/edit_cache.dir
+/home/roman/GoF-Design-Patterns/Behavioral/Memento/build/CMakeFiles/rebuild_cache.dir

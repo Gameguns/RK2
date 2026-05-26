@@ -1,0 +1,9 @@
+Architecture: amd64
+Description: Memento Design Pattern Example
+Maintainer: Student <student@example.com>
+Package: memento-pattern
+Priority: optional
+Section: devel
+Version: 1.0.0
+Installed-Size: 4
+

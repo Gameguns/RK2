@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/memento_test.dir/test.cpp.o CMakeFiles/memento_test.dir/Originator.cpp.o -o memento_test 
